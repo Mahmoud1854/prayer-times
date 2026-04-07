@@ -1,0 +1,127 @@
+.pcard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  animation: fade-in-up 0.45s var(--ease-out) both;
+  cursor: default;
+}
+
+.pcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 48px rgba(115, 92, 0, 0.09);
+}
+
+/* ── Next Prayer Card ── */
+.pcard--next {
+  background: linear-gradient(135deg, var(--primary) 0%, #9c7b00 60%, var(--primary-container) 100%);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-glow);
+  animation: fade-in-up 0.45s var(--ease-out) both, glow-pulse 3s ease-in-out 0.8s infinite;
+}
+
+.pcard--next:hover {
+  transform: translateY(-3px);
+}
+
+/* ── Passed Prayer Card ── */
+.pcard--passed {
+  opacity: 0.55;
+}
+
+.pcard--passed:hover {
+  opacity: 0.75;
+}
+
+/* ── Icon ── */
+.pcard__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--surface-container-low);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.pcard--next .pcard__icon {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Body ── */
+.pcard__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.pcard__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.pcard--next .pcard__name {
+  color: var(--primary-fixed);
+}
+
+.pcard--passed .pcard__name {
+  color: var(--on-surface-variant);
+}
+
+.pcard__arabic {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  font-weight: 400;
+}
+
+.pcard--next .pcard__arabic {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Right ── */
+.pcard__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.pcard__time {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  letter-spacing: -0.01em;
+}
+
+.pcard--next .pcard__time {
+  color: var(--on-primary);
+  font-size: 1.125rem;
+}
+
+.pcard__tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  color: var(--on-primary);
+}
+
+.pcard__check {
+  color: var(--primary);
+  opacity: 0.5;
+}
