@@ -269,6 +269,20 @@
 
   .loc__actions {
     flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .loc__btn {
+    height: auto;
+    min-height: 56px;
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .loc--compact .loc__btn {
+    min-height: 48px;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.9375rem;
   }
 
   .loc--compact .loc__inputs {
