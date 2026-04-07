@@ -255,21 +255,36 @@
     padding: 2.5rem 1rem 2rem;
   }
 
+  .loc--compact {
+    padding: 1.5rem 1rem;
+    flex-direction: column;
+  }
+
   .loc__heading {
     font-size: 1.625rem;
   }
 
-  .loc__inputs {
+  .loc__form,
+  .loc--compact .loc__form {
     flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .loc__inputs,
+  .loc--compact .loc__inputs {
+    flex-direction: column;
+    gap: 1rem;
   }
 
   .loc__field--sm {
     max-width: 100%;
   }
 
-  .loc__actions {
+  .loc__actions,
+  .loc--compact .loc__actions {
     flex-direction: column;
-    gap: 0.875rem;
+    gap: 1rem;
   }
 
   .loc__btn {
@@ -283,9 +298,5 @@
     min-height: 48px;
     padding: 0.75rem 1.125rem;
     font-size: 0.9375rem;
-  }
-
-  .loc--compact .loc__inputs {
-    flex-direction: row;
   }
 }
