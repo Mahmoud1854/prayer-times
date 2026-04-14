@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { CALC_METHODS, getCalculationMethod } from '../../utils/prayerUtils';
+import { getCalculationMethod } from '../../utils/prayerUtils';
 import './LocationSelector.css';
 
 /** Reverse-geocode lat/lng → country name via Nominatim */
@@ -19,21 +19,14 @@ async function reverseGeocode(lat, lng) {
 function LocationSelector({ onLocationChange, currentLocation }) {
   const [city,      setCity]      = useState('');
   const [country,   setCountry]   = useState('');
-  const [method,    setMethod]    = useState(3);         // Muslim World League default
-  const [autoLabel, setAutoLabel] = useState('');        // Shows which method was auto-detected
+  const [method,    setMethod]    = useState(3);         // Silent auto-detected method
   const [detecting, setDetecting] = useState(false);
   const [geoError,  setGeoError]  = useState(null);
 
-  /** Update method whenever the country field changes */
+  /** Silently update method whenever the country field changes */
   useEffect(() => {
-    if (!country.trim()) {
-      setAutoLabel('');
-      return;
-    }
     const detected = getCalculationMethod(country.trim());
     setMethod(detected);
-    const found = CALC_METHODS.find((m) => m.id === detected);
-    setAutoLabel(found ? `Auto-detected: ${found.label}` : '');
   }, [country]);
 
   const handleSubmit = (e) => {
@@ -61,17 +54,10 @@ function LocationSelector({ onLocationChange, currentLocation }) {
       async ({ coords }) => {
         const { latitude: lat, longitude: lng } = coords;
 
-        /* Reverse-geocode to get country → auto-select method */
+        /* Reverse-geocode to get country → auto-select method silently */
         const detectedCountry = await reverseGeocode(lat, lng);
         const detectedMethod  = getCalculationMethod(detectedCountry);
-
-        const found = CALC_METHODS.find((m) => m.id === detectedMethod);
         setMethod(detectedMethod);
-        setAutoLabel(
-          detectedCountry
-            ? `Auto-detected (${detectedCountry}): ${found?.label ?? ''}`
-            : ''
-        );
 
         const displayName = detectedCountry
           ? `${lat.toFixed(2)}°, ${lng.toFixed(2)}° — ${detectedCountry}`
@@ -93,12 +79,6 @@ function LocationSelector({ onLocationChange, currentLocation }) {
       },
       { timeout: 10000 }
     );
-  };
-
-  const handleMethodChange = (e) => {
-    const val = Number(e.target.value);
-    setMethod(val);
-    setAutoLabel(''); // user overrode auto
   };
 
   const isCompact = !!currentLocation;
@@ -147,29 +127,7 @@ function LocationSelector({ onLocationChange, currentLocation }) {
           </div>
         </div>
 
-        {/* Row 2: method selector */}
-        <div className="loc__method-row">
-          <label htmlFor="method-select" className="loc__label">
-            <MethodSvg /> Calculation Method
-          </label>
-          {autoLabel && (
-            <span className="loc__auto-badge">
-              <AutoSvg /> {autoLabel}
-            </span>
-          )}
-          <select
-            id="method-select"
-            className="loc__select"
-            value={method}
-            onChange={handleMethodChange}
-          >
-            {CALC_METHODS.map((m) => (
-              <option key={m.id} value={m.id}>{m.label}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Row 3: action buttons */}
+        {/* Row 2: action buttons */}
         <div className="loc__actions">
           <button
             id="get-prayer-times-btn"
@@ -240,26 +198,6 @@ function SpinnerSvg() {
       style={{ animation: 'spin 0.8s linear infinite' }}>
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2"
         strokeDasharray="28 56" strokeLinecap="round"/>
-    </svg>
-  );
-}
-
-function MethodSvg() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-      style={{ display:'inline', verticalAlign:'middle', marginRight:'0.2rem' }}>
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6"/>
-      <path d="M12 8v4l3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-    </svg>
-  );
-}
-
-function AutoSvg() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-      style={{ display:'inline', verticalAlign:'middle', marginRight:'0.15rem' }}>
-      <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6"/>
     </svg>
   );
 }

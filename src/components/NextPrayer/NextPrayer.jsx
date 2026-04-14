@@ -1,12 +1,33 @@
+import { useState, useEffect } from 'react';
 import { getCountdown, getProgress, formatTime12, pad2, PRAYER_META } from '../../utils/prayerUtils';
 import './NextPrayer.css';
 
-/* currentTime is only used as a re-render trigger — all math uses timezone */
-function NextPrayer({ prayer, currentTime, timezone, timings }) {
-  // eslint-disable-next-line no-unused-vars
-  void currentTime; // triggers re-render every second
-  const { hours, minutes, seconds } = getCountdown(prayer.time, timezone);
-  const progress = getProgress(prayer.prevTime, prayer.time, timezone);
+/* Self-contained countdown — owns its own 1-second interval */
+function NextPrayer({ prayer, timezone }) {
+  const [tick, setTick] = useState(() => ({
+    ...getCountdown(prayer.time, timezone),
+    progress: getProgress(prayer.prevTime, prayer.time, timezone),
+  }));
+
+  useEffect(() => {
+    /* Re-compute immediately whenever the prayer or timezone changes */
+    setTick({
+      ...getCountdown(prayer.time, timezone),
+      progress: getProgress(prayer.prevTime, prayer.time, timezone),
+    });
+
+    /* Then tick every second — seconds: 59 → 58 → … → 0, minute drops */
+    const id = setInterval(() => {
+      setTick({
+        ...getCountdown(prayer.time, timezone),
+        progress: getProgress(prayer.prevTime, prayer.time, timezone),
+      });
+    }, 1000);
+
+    return () => clearInterval(id);
+  }, [prayer.time, prayer.prevTime, timezone]);
+
+  const { hours, minutes, seconds, progress } = tick;
   const meta     = PRAYER_META[prayer.name];
   const nextTime = formatTime12(prayer.time);
 

@@ -76,11 +76,9 @@ function App() {
               <div className="app__grid">
                 <div className="app__col-left">
                   {nextPrayer && (
-                    <NextPrayer
+                  <NextPrayer
                       prayer={nextPrayer}
-                      currentTime={currentTime}
                       timezone={timezone}
-                      timings={timings}
                     />
                   )}
                 </div>
